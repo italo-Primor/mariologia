@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mariologia — Linha do Tempo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold:        #d4af37;
+      --gold-light:  #f0d060;
+      --gold-dim:    #8b6914;
+      --gold-faint:  rgba(212,175,55,0.15);
+      --navy:        #05091a;
+      --navy-mid:    #0a1535;
+      --navy-card:   rgba(8, 16, 44, 0.88);
+      --cream:       #e8d9b5;
+      --cream-dim:   #b8a87e;
+      --cream-faint: #7a6b4a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      background-image:
+        radial-gradient(ellipse 120% 50% at 50% 0%,   #0d1f4a 0%, transparent 60%),
+        radial-gradient(ellipse 80%  40% at 80% 100%, #0d1e3d 0%, transparent 50%);
+      color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(212,175,55,0.03) 79px, rgba(212,175,55,0.03) 80px),
+        repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(212,175,55,0.03) 79px, rgba(212,175,55,0.03) 80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── HEADER ─── */
+    .site-header {
+      position: relative;
+      text-align: center;
+      padding: 70px 24px 50px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212,175,55,0.25);
+    }
+    .rose-window {
+      position: absolute; top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      border: 2px solid rgba(212,175,55,0.08);
+      background: radial-gradient(circle, rgba(212,175,55,0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .rose-window::before { content:''; position:absolute; inset:20px; border-radius:50%; border:1px solid rgba(212,175,55,0.05); }
+    .rose-window::after  { content:''; position:absolute; inset:40px; border-radius:50%; border:1px solid rgba(212,175,55,0.04); }
+
+    .header-cross   { font-size:3rem; color:var(--gold); text-shadow:0 0 40px rgba(212,175,55,0.6); margin-bottom:18px; display:block; position:relative; z-index:1; }
+    .header-title   { font-family:'Cinzel Decorative',serif; font-size:clamp(2rem,5vw,3.6rem); font-weight:700; color:var(--gold); letter-spacing:4px; text-shadow:0 0 60px rgba(212,175,55,0.4),0 2px 4px rgba(0,0,0,0.6); position:relative; z-index:1; }
+    .header-subtitle{ font-family:'Cinzel',serif; font-size:clamp(0.85rem,2vw,1.15rem); color:var(--cream-dim); letter-spacing:5px; text-transform:uppercase; margin-top:10px; position:relative; z-index:1; }
+
+    .header-divider { display:flex; align-items:center; justify-content:center; gap:16px; margin:24px auto; max-width:480px; position:relative; z-index:1; }
+    .header-divider::before,.header-divider::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .header-divider span { color:var(--gold); font-size:1.2rem; }
+
+    .header-verse  { font-family:'Crimson Text',serif; font-style:italic; font-size:1.1rem; color:var(--cream-faint); max-width:640px; margin:0 auto; position:relative; z-index:1; }
+    .header-verse strong { color:var(--cream-dim); font-style:normal; }
+    .header-author { margin-top:18px; font-family:'Cinzel',serif; font-size:0.78rem; color:var(--cream-faint); letter-spacing:3px; text-transform:uppercase; position:relative; z-index:1; }
+
+    /* ─── INTRO STRIP ─── */
+    .intro-strip { display:flex; justify-content:center; gap:0; border-bottom:1px solid rgba(212,175,55,0.15); overflow:hidden; flex-wrap:wrap; }
+    .intro-pill  { flex:1; max-width:240px; padding:22px 16px; text-align:center; border-right:1px solid rgba(212,175,55,0.1); }
+    .intro-pill:last-child { border-right:none; }
+    .intro-pill .icon  { font-size:1.6rem; margin-bottom:6px; }
+    .intro-pill .label { font-family:'Cinzel',serif; font-size:0.7rem; color:var(--gold); letter-spacing:2px; text-transform:uppercase; display:block; margin-bottom:4px; }
+    .intro-pill .val   { font-family:'Crimson Text',serif; font-size:0.9rem; color:var(--cream-dim); }
+
+    /* ─── TIMELINE ─── */
+    .timeline-wrap {
+      position:relative; max-width:1280px; margin:0 auto; padding:60px 24px 80px;
+    }
+    .timeline-wrap::before {
+      content:''; position:absolute; left:50%; top:0; bottom:0; width:3px;
+      background:linear-gradient(180deg,transparent 0%,var(--gold-dim) 4%,var(--gold) 30%,var(--gold) 70%,var(--gold-dim) 96%,transparent 100%);
+      transform:translateX(-50%); z-index:1;
+    }
+
+    .era { display:grid; grid-template-columns:1fr 80px 1fr; align-items:start; margin-bottom:56px; position:relative; }
+
+    .era-node { grid-column:2; display:flex; flex-direction:column; align-items:center; gap:6px; z-index:2; padding-top:28px; }
+    .node-circle {
+      width:58px; height:58px; border-radius:50%; border:2px solid var(--gold); background:var(--navy-mid);
+      display:flex; align-items:center; justify-content:center; font-size:1.4rem;
+      box-shadow:0 0 20px rgba(212,175,55,0.25),0 0 0 4px rgba(212,175,55,0.06);
+      transition:box-shadow 0.3s; cursor:default;
+    }
+    .node-circle:hover { box-shadow:0 0 35px rgba(212,175,55,0.5),0 0 0 6px rgba(212,175,55,0.1); }
+    .node-circle.highlight { width:68px; height:68px; font-size:1.7rem; background:linear-gradient(135deg,#3a2800,#1a1400); border:3px solid var(--gold); box-shadow:0 0 40px rgba(212,175,55,0.6),0 0 0 6px rgba(212,175,55,0.12); }
+    .node-year { font-family:'Cinzel',serif; font-size:0.65rem; color:var(--gold-dim); letter-spacing:1px; text-align:center; white-space:nowrap; }
+
+    .era-left  { grid-column:1; padding-right:40px; }
+    .era-right { grid-column:3; padding-left:40px; }
+
+    .card {
+      background:var(--navy-card); border:1px solid rgba(212,175,55,0.22); border-radius:14px; padding:26px 28px;
+      position:relative; backdrop-filter:blur(12px);
+      transition:transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform:translateY(-3px); border-color:rgba(212,175,55,0.55); box-shadow:0 12px 40px rgba(0,0,0,0.4),0 0 30px rgba(212,175,55,0.1); }
+
+    .era-left  .card::after { content:''; position:absolute; top:42px; right:-40px; width:40px; height:2px; background:linear-gradient(90deg,rgba(212,175,55,0.2),var(--gold)); }
+    .era-right .card::after { content:''; position:absolute; top:42px; left:-40px;  width:40px; height:2px; background:linear-gradient(270deg,rgba(212,175,55,0.2),var(--gold)); }
+
+    .card.dogma { background:linear-gradient(145deg,rgba(25,15,2,0.95),rgba(40,25,3,0.9)); border:2px solid var(--gold); box-shadow:0 0 50px rgba(212,175,55,0.15),inset 0 0 80px rgba(212,175,55,0.04); }
+    .card.dogma:hover { box-shadow:0 0 70px rgba(212,175,55,0.3),inset 0 0 80px rgba(212,175,55,0.06); }
+
+    .card-image { width:100%; height:110px; border-radius:8px; margin-bottom:16px; background-size:cover; background-position:center; position:relative; overflow:hidden; }
+    .card-image::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,transparent 40%,rgba(5,9,26,0.85) 100%); }
+    .card-image .img-caption { position:absolute; bottom:8px; left:12px; font-size:0.65rem; color:rgba(232,217,181,0.7); z-index:1; font-style:italic; }
+
+    .img-at      { background:linear-gradient(135deg,#3d2906 0%,#6b4a10 50%,#3d2906 100%); }
+    .img-nt      { background:linear-gradient(135deg,#05152e 0%,#0d2d5a 50%,#05152e 100%); }
+    .img-pat1    { background:linear-gradient(135deg,#1a0a0a 0%,#3d1010 50%,#1a0a0a 100%); }
+    .img-nicea   { background:linear-gradient(135deg,#0a1a0a 0%,#143018 50%,#0a1a0a 100%); }
+    .img-efeso   { background:linear-gradient(135deg,#1a1400 0%,#3d3000 50%,#1a1400 100%); }
+    .img-media   { background:linear-gradient(135deg,#14080a 0%,#2d1018 50%,#14080a 100%); }
+    .img-moderna { background:linear-gradient(135deg,#080a14 0%,#101830 50%,#080a14 100%); }
+    .img-xix     { background:linear-gradient(135deg,#0a0814 0%,#1a1030 50%,#0a0814 100%); }
+    .img-xx      { background:linear-gradient(135deg,#030a03 0%,#081808 50%,#030a03 100%); }
+
+    .period-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(212,175,55,0.12); border:1px solid rgba(212,175,55,0.4); color:var(--gold); font-family:'Cinzel',serif; font-size:0.68rem; letter-spacing:1.5px; text-transform:uppercase; padding:4px 12px; border-radius:20px; margin-bottom:10px; }
+
+    .card h3 { font-family:'Cinzel',serif; font-weight:600; font-size:1.05rem; color:var(--gold-light); line-height:1.35; margin-bottom:8px; }
+    .card.dogma h3 { font-size:1.2rem; }
+
+    .ctx { font-family:'Crimson Text',serif; font-style:italic; font-size:0.85rem; color:var(--cream-faint); margin-bottom:14px; display:flex; align-items:baseline; gap:6px; }
+
+    .events { list-style:none; }
+    .events li { display:flex; gap:10px; padding:6px 0; border-bottom:1px solid rgba(212,175,55,0.07); font-size:0.88rem; line-height:1.5; }
+    .events li:last-child { border-bottom:none; }
+    .events .yr  { font-family:'Cinzel',serif; font-size:0.72rem; color:var(--gold); font-weight:600; flex-shrink:0; width:50px; padding-top:2px; }
+    .events .bul { color:var(--gold); flex-shrink:0; font-size:0.8rem; padding-top:3px; }
+    .events .txt { color:var(--cream-dim); }
+    .events .txt strong { color:var(--cream); font-weight:600; }
+    .events .txt em { color:var(--cream-dim); }
+
+    .dogma-banner { background:linear-gradient(90deg,var(--gold-dim),var(--gold),var(--gold-light),var(--gold),var(--gold-dim)); background-size:200% 100%; animation:shimmer 3s linear infinite; color:#05091a; text-align:center; padding:9px 14px; border-radius:8px; font-family:'Cinzel',serif; font-weight:700; font-size:0.78rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:14px; }
+    @keyframes shimmer { 0% { background-position:200% 0; } 100% { background-position:-200% 0; } }
+
+    .pull-quote { background:rgba(212,175,55,0.06); border-left:3px solid var(--gold); border-radius:0 6px 6px 0; padding:10px 14px; margin-top:14px; font-family:'Crimson Text',serif; font-style:italic; font-size:0.92rem; color:#c8b07a; line-height:1.5; }
+    .pull-quote cite { display:block; text-align:right; font-size:0.78rem; color:var(--cream-faint); margin-top:5px; }
+
+    /* ─── SÍNTESE TEOLÓGICA ─── */
+    .teologia-box { margin-top:22px; border-top:1px solid rgba(212,175,55,0.25); padding-top:20px; }
+    .teologia-box-title { font-family:'Cinzel',serif; font-size:0.72rem; color:var(--gold); letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+    .teologia-box-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,rgba(212,175,55,0.4),transparent); }
+
+    .ti-item { margin-bottom:16px; }
+    .ti-label { font-family:'Cinzel',serif; font-size:0.67rem; color:var(--gold-dim); letter-spacing:2px; text-transform:uppercase; margin-bottom:5px; display:flex; align-items:center; gap:6px; }
+    .ti-label span { font-size:0.85rem; }
+    .ti-text { font-family:'Crimson Text',serif; font-size:0.93rem; color:var(--cream-dim); line-height:1.65; }
+    .ti-text strong { color:var(--cream); }
+
+    .ti-oculto {
+      background:rgba(212,175,55,0.05); border:1px solid rgba(212,175,55,0.22); border-radius:10px;
+      padding:14px 16px; font-family:'Crimson Text',serif; font-size:0.92rem; color:#c8b07a; line-height:1.7;
+      position:relative; overflow:hidden;
+    }
+    .ti-oculto::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:linear-gradient(180deg,var(--gold-dim),var(--gold),var(--gold-dim)); border-radius:10px 0 0 10px; }
+    .ti-oculto ul { padding-left:16px; list-style:none; }
+    .ti-oculto ul li { padding:5px 0; border-bottom:1px solid rgba(212,175,55,0.08); }
+    .ti-oculto ul li:last-child { border-bottom:none; }
+    .ti-oculto ul li::before { content:'⟡ '; color:var(--gold-dim); font-size:0.8rem; }
+    .ti-oculto strong { color:var(--gold-light); }
+
+    /* ─── SEPARADOR ─── */
+    .sec-sep { display:flex; align-items:center; justify-content:center; gap:20px; margin:20px 0 52px; position:relative; z-index:2; }
+    .sec-sep::before,.sec-sep::after { content:''; height:1px; width:120px; }
+    .sec-sep::before { background:linear-gradient(90deg,transparent,var(--gold-dim)); }
+    .sec-sep::after  { background:linear-gradient(270deg,transparent,var(--gold-dim)); }
+    .sec-sep span { font-size:1.3rem; color:rgba(212,175,55,0.5); }
+
+    /* ─── DOGMAS ─── */
+    .dogmas-section { background:linear-gradient(180deg,rgba(5,9,26,0) 0%,rgba(10,16,40,0.6) 50%,rgba(5,9,26,0) 100%); border-top:1px solid rgba(212,175,55,0.15); border-bottom:1px solid rgba(212,175,55,0.15); padding:60px 24px; position:relative; z-index:1; }
+    .dogmas-title { font-family:'Cinzel',serif; font-size:clamp(1.4rem,3vw,2rem); color:var(--gold); text-align:center; letter-spacing:3px; margin-bottom:10px; }
+    .dogmas-subtitle { font-family:'Crimson Text',serif; font-style:italic; text-align:center; color:var(--cream-faint); margin-bottom:44px; font-size:1rem; }
+    .dogmas-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; max-width:1100px; margin:0 auto; }
+    .dogma-tile { background:var(--navy-card); border:2px solid rgba(212,175,55,0.35); border-radius:14px; padding:30px 20px; text-align:center; position:relative; overflow:hidden; transition:transform 0.3s ease,border-color 0.3s ease,box-shadow 0.3s ease; }
+    .dogma-tile:hover { transform:translateY(-6px); border-color:var(--gold); box-shadow:0 16px 50px rgba(0,0,0,0.5),0 0 30px rgba(212,175,55,0.2); }
+    .dogma-tile::before { content:''; position:absolute; top:-30%; left:50%; transform:translateX(-50%); width:200%; height:200%; background:radial-gradient(circle at center,rgba(212,175,55,0.06) 0%,transparent 55%); pointer-events:none; }
+    .dogma-num   { position:absolute; top:10px; right:14px; font-family:'Cinzel',serif; font-size:2.6rem; color:rgba(212,175,55,0.1); font-weight:700; line-height:1; }
+    .dogma-icon  { font-size:2.8rem; margin-bottom:14px; display:block; }
+    .dogma-name  { font-family:'Cinzel',serif; font-size:0.75rem; color:var(--gold); letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+    .dogma-year  { font-family:'Cinzel',serif; font-size:1.4rem; font-weight:600; color:var(--gold-light); margin-bottom:10px; }
+    .dogma-tile p { font-size:0.85rem; color:var(--cream-dim); line-height:1.55; }
+    .dogma-tile .dogma-source { font-family:'Crimson Text',serif; font-style:italic; font-size:0.8rem; color:var(--cream-faint); margin-top:10px; }
+
+    /* ─── DOCUMENTOS DA IGREJA ─── */
+    .docs-section { max-width:1280px; margin:0 auto; padding:60px 24px; }
+    .docs-title   { font-family:'Cinzel',serif; font-size:clamp(1.4rem,3vw,2rem); color:var(--gold); text-align:center; letter-spacing:3px; margin-bottom:10px; }
+    .docs-subtitle{ font-family:'Crimson Text',serif; font-style:italic; text-align:center; color:var(--cream-faint); margin-bottom:44px; font-size:1rem; }
+
+    .docs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+
+    .doc-card {
+      background:var(--navy-card); border:1px solid rgba(212,175,55,0.25); border-radius:14px;
+      padding:24px; position:relative; overflow:hidden;
+      transition:transform 0.25s,border-color 0.25s,box-shadow 0.25s;
+    }
+    .doc-card:hover { transform:translateY(-4px); border-color:rgba(212,175,55,0.55); box-shadow:0 12px 40px rgba(0,0,0,0.4),0 0 20px rgba(212,175,55,0.1); }
+    .doc-card.destaque { background:linear-gradient(145deg,rgba(25,15,2,0.95),rgba(40,25,3,0.9)); border:2px solid var(--gold); }
+
+    .doc-year-badge {
+      display:inline-block; background:var(--gold); color:#05091a;
+      font-family:'Cinzel',serif; font-weight:700; font-size:0.75rem;
+      padding:3px 10px; border-radius:4px; margin-bottom:10px; letter-spacing:1px;
+    }
+    .doc-card.destaque .doc-year-badge { background:var(--gold-light); }
+
+    .doc-pope { font-family:'Cinzel',serif; font-size:0.68rem; color:var(--cream-faint); letter-spacing:1px; margin-bottom:6px; }
+    .doc-name { font-family:'Cinzel',serif; font-size:0.95rem; color:var(--gold-light); font-style:italic; margin-bottom:10px; line-height:1.3; }
+    .doc-card.destaque .doc-name { font-size:1.05rem; }
+
+    .doc-why {
+      background:rgba(212,175,55,0.06); border-left:2px solid rgba(212,175,55,0.5);
+      padding:8px 12px; margin-bottom:10px;
+      font-family:'Cinzel',serif; font-size:0.67rem; color:var(--gold-dim);
+      letter-spacing:1px; text-transform:uppercase;
+    }
+
+    .doc-text { font-family:'Crimson Text',serif; font-size:0.9rem; color:var(--cream-dim); line-height:1.6; }
+    .doc-text strong { color:var(--cream); }
+
+    .doc-focus { margin-top:10px; padding:8px 12px; background:rgba(212,175,55,0.05); border-radius:6px; font-family:'Crimson Text',serif; font-style:italic; font-size:0.85rem; color:#c8b07a; }
+
+    /* ─── FIGURAS ─── */
+    .figures-section { max-width:1280px; margin:0 auto; padding:60px 24px; }
+    .figures-title { font-family:'Cinzel',serif; font-size:clamp(1.2rem,2.5vw,1.7rem); color:var(--gold); text-align:center; letter-spacing:3px; margin-bottom:36px; }
+    .figures-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+    .fig-card { background:rgba(10,16,40,0.6); border:1px solid rgba(212,175,55,0.15); border-radius:10px; padding:18px; transition:border-color 0.25s; }
+    .fig-card:hover { border-color:rgba(212,175,55,0.4); }
+    .fig-card .fig-name   { font-family:'Cinzel',serif; font-size:0.8rem; color:var(--gold-light); margin-bottom:4px; }
+    .fig-card .fig-date   { font-size:0.72rem; color:var(--gold-dim); margin-bottom:6px; font-family:'Cinzel',serif; }
+    .fig-card .fig-contrib{ font-size:0.82rem; color:var(--cream-dim); line-height:1.45; }
+
+    /* ─── FOOTER ─── */
+    .site-footer { text-align:center; padding:44px 20px; border-top:1px solid rgba(212,175,55,0.15); position:relative; z-index:1; }
+    .site-footer .footer-cross { font-size:2rem; color:rgba(212,175,55,0.4); display:block; margin-bottom:12px; }
+    .site-footer p { font-family:'Cinzel',serif; font-size:0.7rem; color:var(--cream-faint); letter-spacing:3px; text-transform:uppercase; line-height:2; }
+
+    /* ─── CONTEXTO HISTÓRICO ─── */
+    .hist-ctx { margin-top:20px; border-top:1px dashed rgba(80,130,180,0.22); padding-top:18px; }
+    .hist-ctx-title { font-family:'Cinzel',serif; font-size:0.7rem; color:#6ab0d4; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+    .hist-ctx-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,rgba(100,160,210,0.4),transparent); }
+    .hci { margin-bottom:11px; }
+    .hci:last-child { margin-bottom:0; }
+    .hci-label { font-family:'Cinzel',serif; font-size:0.63rem; color:#6ab0d4; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:4px; }
+    .hci-text { font-family:'Crimson Text',serif; font-size:0.88rem; color:#8aacca; line-height:1.6; }
+    .hci-text strong { color:#a8c8e0; }
+    .hci.heresia { background:rgba(40,10,10,0.5); border:1px solid rgba(180,60,60,0.2); border-radius:8px; padding:10px 12px; margin-top:4px; }
+    .hci.heresia .hci-label { color:#d47070; }
+    .hci.heresia .hci-text  { color:#c09090; }
+    .hci.heresia .hci-text strong { color:#d4a0a0; }
+
+    /* ─── RESPONSIVO ─── */
+    @media (max-width:880px) {
+      .timeline-wrap::before { left:28px; }
+      .era { grid-template-columns:56px 1fr; }
+      .era-node  { grid-column:1; grid-row:1; padding-top:20px; }
+      .era-left, .era-right { grid-column:2; grid-row:1; padding-left:24px; padding-right:0; }
+      .era-left .card::after, .era-right .card::after { display:none; }
+      .dogmas-grid { grid-template-columns:repeat(2,1fr); }
+      .docs-grid   { grid-template-columns:1fr; }
+    }
+    @media (max-width:520px) {
+      .dogmas-grid { grid-template-columns:1fr; }
+      .figures-grid{ grid-template-columns:1fr; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ CABEÇALHO ══════════════ -->
+<header class="site-header">
+  <div class="rose-window"></div>
+  <span class="header-cross">✠</span>
+  <h1 class="header-title">MARIOLOGIA</h1>
+  <p class="header-subtitle">Maria Santíssima na Fé da Igreja</p>
+  <div class="header-divider"><span>✦</span><span>✦</span><span>✦</span></div>
+  <p class="header-verse">
+    <em>"Alegra-te, cheia de graça, o Senhor está contigo."</em><br>
+    <strong>Lucas 1, 28 — Anunciação do Anjo Gabriel</strong>
+  </p>
+  <p class="header-author">Apostila de Mariologia &nbsp;·&nbsp; 2026</p>
+</header>
+
+<!-- ══════════════ BARRA INTRO ══════════════ -->
+<div class="intro-strip">
+  <div class="intro-pill"><div class="icon">📜</div><span class="label">Período</span><span class="val">~950 a.C. — Séc. XXI</span></div>
+  <div class="intro-pill"><div class="icon">✠</div><span class="label">Dogmas</span><span class="val">4 Definições Solenes</span></div>
+  <div class="intro-pill"><div class="icon">🌹</div><span class="label">Perspectiva</span><span class="val">Católica · Bíblica · Patrística</span></div>
+  <div class="intro-pill"><div class="icon">📖</div><span class="label">Fontes</span><span class="val">Escritura · Tradição · Magistério</span></div>
+  <div class="intro-pill"><div class="icon">🏛️</div><span class="label">Concílios</span><span class="val">Éfeso · Calcedônia · Vaticano II</span></div>
+</div>
+
+
+<!-- ══════════════ LINHA DO TEMPO ══════════════ -->
+<div class="timeline-wrap">
+
+  <!-- ── 1. ANTIGO TESTAMENTO ── -->
+  <div class="era">
+    <div class="era-left">
+      <div class="card">
+        <div class="card-image img-at"><span class="img-caption">Templo de Jerusalém — Período do Segundo Templo</span></div>
+        <span class="period-badge">📜 Antes de Cristo</span>
+        <h3>Prefigurações Marianas no Antigo Testamento</h3>
+        <p class="ctx">⛩️ Reino de Israel · Profetismo · Aguardo messiânico</p>
+        <ul class="events">
+          <li><span class="yr">~950 a.C.</span><span class="txt"><strong>Gn 3,15</strong> — Protoevangelho: "Porei inimizade entre ti e a <em>Mulher</em>… ela te esmagará a cabeça." Primeira sombra de Maria na Escritura.</span></li>
+          <li><span class="yr">~700 a.C.</span><span class="txt"><strong>Is 7,14</strong> — "A <em>virgem</em> conceberá e dará à luz um filho chamado Emanuel." A Septuaginta usa <em>parthenos</em> (virgem stricto sensu).</span></li>
+          <li><span class="yr">~700 a.C.</span><span class="txt"><strong>Miq 4,9-10</strong> — A Filha de Sião em dores de parto: colaboradora de Javé nas realizações messiânicas.</span></li>
+          <li><span class="yr">~500 a.C.</span><span class="txt"><strong>Sf 3,14-17</strong> — "Alegra-te, Filha de Sião!": Javé no meio dela — eco profético da Anunciação.</span></li>
+        </ul>
+        <blockquote class="pull-quote">
+          "No AT Maria aparece como o ápice da eleição antes de Cristo e o ápice da fidelidade à mesma eleição."
+        </blockquote>
+
+        <!-- SÍNTESE TEOLÓGICA — AT -->
+        <div class="teologia-box">
+          <p class="teologia-box-title">✦ Síntese Teológica</p>
+
+          <div class="ti-item">
+            <p class="ti-label"><span>👑</span> Papel de Maria</p>
+            <p class="ti-text">No AT, Maria não aparece como pessoa nomeada, mas como <strong>tipo e silhueta profética</strong>: a "Mulher" do Protoevangelho, a "Virgem" de Isaías, a "Filha de Sião" — ápice da fidelidade de Israel a Javé. Ela é o ápice da vocação humana antes da Encarnação.</p>
+          </div>
+
+          <div class="ti-item">
+            <p class="ti-label"><span>🏛️</span> Como as pessoas viam naquele tempo</p>
+            <p class="ti-text">Israel interpretava essas profecias <strong>coletivamente</strong>: a "Filha de Sião" era o povo fiel como um todo. A "virgem" de Is 7,14 era lida como sinal imediato ao rei Acaz contra a invasão assíria. Nenhum israelita do séc. VIII a.C. identificaria nessas passagens uma mulher individual concreta — o sentido pleno (<em>sensus plenior</em>) só se revela retroativamente, pela luz de Cristo.</p>
+          </div>
+
+          <div class="ti-item">
+            <p class="ti-label"><span>🔍</span> Pontos que parecem ocultos</p>
+            <div class="ti-oculto">
+              <ul>
+                <li>Em <strong>Gn 3,15</strong>, o hebraico usa <em>eibah</em> (inimizade) — termo de hostilidade pessoal intensa, não metáfora. A Vulgata latina traduz <em>"ipsa conteret"</em> (ela te esmagará), apontando a uma mulher individual. A LXX usa <em>autos</em> (ele), gerando séculos de debate textual sobre quem esmaga a cabeça da serpente.</li>
+                <li>A <em>almah</em> de Is 7,14 pode significar "jovem mulher", mas em <strong>todo</strong> uso veterotestamentário o termo descreve uma mulher não casada — portanto virgem implícita. A LXX traduziu deliberadamente <em>parthenos</em> (virgem stricto sensu), sinal de que a tradição judaica pré-cristã já via ali algo singular.</li>
+                <li>A <strong>"Filha de Sião em dores de parto"</strong> de Miq 4 reaparece literalmente em <strong>Ap 12</strong> — a Mulher revestida de sol, em sofrimento de parto. O fio vai do AT ao NT inteiro: Maria não é alusão isolada; ela é o <em>fio vermelho</em> que costura os dois Testamentos.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- FIM SÍNTESE -->
+
+      </div>
+    </div>
+    <div class="era-node"><div class="node-circle">📜</div><span class="node-year">AT</span></div>
+    <div class="era-right"></div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 2. NOVO TESTAMENTO ── -->
+  <div class="era">
+    <div class="era-left"></div>
+    <div class="era-node"><div class="node-circle highlight">✨</div><span class="node-year">~6 a.C.–33</span></div>
+    <div class="era-right">
+      <div class="card dogma">
+        <div class="dogma-banner">✦ A PLENITUDE DOS TEMPOS — MARIA NO NT ✦</div>
+        <div class="card-image img-nt"><span class="img-caption">Sinagoga de Nazaré — a cidade de Maria</span></div>
+        <span class="period-badge">✨ Novo Testamento</span>
+        <h3>Maria nos Evangelhos e nos Escritos Apostólicos</h3>
+        <p class="ctx">🏛️ Palestina sob o Império Romano · Herodes · Segundo Templo</p>
+        <ul class="events">
+          <li><span class="yr">~54 d.C.</span><span class="txt"><strong>São Paulo (Gl 4,4)</strong> — "nascido de mulher, nascido sob a Lei" — 1.º texto mariológico do NT.</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Anunciação</strong> (Lc 1,26-38) — <em>Kecharitomene</em>: "cheia de graça" — título único, graça perfeita e permanente.</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Visitação e Magnificat</strong> (Lc 1,39-56) — Maria = Nova Arca da Aliança; Isabel: "Bendita és entre as mulheres!"</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Nascimento</strong> (Lc 2,1-20) — "Maria guardava todas essas coisas e as meditava no coração."</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Apresentação</strong> (Lc 2,22-35) — Profecia de Simeão: "Uma espada traspassará tua alma."</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Bodas de Caná</strong> (Jo 2,1-12) — "Fazei tudo o que Ele vos disser." — Primeira intercessão mariana.</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Maria junto à Cruz</strong> (Jo 19,25-27) — "Eis aí tua mãe." — Origem do culto mariano na Igreja.</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Pentecostes</strong> (At 1,14) — Maria ora com os Apóstolos — Mãe da Igreja nascente.</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Apocalipse 12</strong> — A Mulher revestida de sol, coroada de doze estrelas: Maria e a Igreja.</span></li>
+        </ul>
+
+        <!-- SÍNTESE TEOLÓGICA — NT -->
+        <div class="teologia-box">
+          <p class="teologia-box-title">✦ Síntese Teológica</p>
+
+          <div class="ti-item">
+            <p class="ti-label"><span>👑</span> Papel de Maria</p>
+            <p class="ti-text">No NT, Maria passa de figura velada a pessoa histórica concreta: a <strong>Mãe do Verbo Encarnado</strong>, a <strong>Nova Eva</strong> cuja obediência reverte a desobediência de Eva, o modelo perfeito de discipulado ("Faça-se em mim segundo a tua palavra"), e a Mãe da Igreja nascente reunida em Pentecostes.</p>
+          </div>
+
+          <div class="ti-item">
+            <p class="ti-label"><span>🏛️</span> Como as pessoas viam naquele tempo</p>
+            <p class="ti-text">Os primeiros discípulos viam Maria principalmente como a <strong>mãe de Jesus e testemunha privilegiada</strong>. As primeiras comunidades cristãs veneravam-na como guardiã das memórias do Senhor — e os evangelhos preservam isso: Lucas transmitiu tradições que só a própria Maria poderia ter narrado (Anunciação, Magnificat). A teologia mariana profunda veio depois, maturando especialmente na comunidade joanina.</p>
+          </div>
+
+          <div class="ti-item">
+            <p class="ti-label"><span>🔍</span> O Fio Joanino — Pontos que parecem ocultos</p>
+            <div class="ti-oculto">
+              No Evangelho de João, Maria aparece <strong>apenas duas vezes</strong>: em Caná (Jo 2) e junto à Cruz (Jo 19). Não é acaso — é <strong>arquitetura narrativa deliberada</strong>. As duas cenas formam uma <em>inclusio</em> (moldura literária intencional):
+              <ul style="margin-top:10px;">
+                <li>Em <strong>ambas</strong>, Jesus chama Maria de <em>"Mulher"</em> (Gune) — o mesmo título da "Mulher" prometida em Gn 3,15 e da Mulher de Ap 12. João afirma: <strong>esta é a Mulher profetizada</strong>.</li>
+                <li>Em Caná, Jesus diz <em>"minha hora ainda não chegou"</em> — mas a intercessão de Maria precipita o primeiro sinal, que já aponta para a Cruz. Ela age como quem intui que a "hora" virá.</li>
+                <li>Na Cruz (Jo 19), <em>"a hora"</em> joanina chegou — a glorificação pela morte. E Maria está lá. A que abriu o primeiro sinal está presente no sinal definitivo.</li>
+                <li>A entrega de João a Maria (<em>"Eis aí tua mãe"</em>) é simultaneamente pessoal e eclesial: João representa a Igreja; Maria torna-se <strong>Mãe da Igreja</strong>.</li>
+              </ul>
+              <p style="margin-top:10px; font-style:normal; color:var(--cream-dim); font-size:0.88rem;">Este fio Caná–Cruz não é piedade popular: é exegese rigorosa desenvolvida por teólogos como <strong>André Feuillet</strong>, <strong>Raymond Brown</strong> e <strong>Ignace de la Potterie</strong>. O "nexo joanino" mostra Maria como co-protagonista dos dois momentos que emolduram o ministério público de Jesus.</p>
+            </div>
+          </div>
+        </div>
+        <!-- FIM SÍNTESE NT -->
+
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 3. PATRÍSTICA INICIAL ── -->
+  <div class="era">
+    <div class="era-left">
+      <div class="card">
+        <div class="card-image img-pat1"><span class="img-caption">Catacumba de Priscila (Roma) — imagem mais antiga de Maria, séc. II</span></div>
+        <span class="period-badge">☩ Séc. I — III d.C.</span>
+        <h3>Igreja Primitiva — Padres Apostólicos e Apologistas</h3>
+        <p class="ctx">🔥 Perseguições romanas · Catacumbas · Consolidação do Cânon</p>
+        <ul class="events">
+          <li><span class="yr">†107</span><span class="txt"><strong>Sto. Inácio de Antioquia</strong> — Primeiro testemunho escrito da maternidade virginal de Maria.</span></li>
+          <li><span class="yr">†165</span><span class="txt"><strong>São Justino Mártir</strong> — Formula o primeiro <em>paralelismo Eva–Maria</em>: Eva (desobediência) ↔ Maria (obediência).</span></li>
+          <li><span class="yr">†202</span><span class="txt"><strong>Sto. Irineu de Lião</strong> — Desenvolve "Maria, Nova Eva": "ela foi causa da salvação, assim como Eva foi causa da morte."</span></li>
+          <li><span class="yr">†220</span><span class="txt"><strong>Tertuliano</strong> — Afirma a concepção virginal como "verdade da Igreja."</span></li>
+          <li><span class="yr">†254</span><span class="txt"><strong>Orígenes</strong> — Defende a virgindade perpétua; comenta <em>kecharitomene</em>; possivelmente o uso mais antigo do título <em>Theotókos</em>.</span></li>
+          <li><span class="yr">Séc. III</span><span class="txt"><strong>Sub tuum praesidium</strong> (Papiro 470) — Oração mariana mais antiga: <em>"Mãe de Deus, não desprezeis nossas súplicas."</em></span></li>
+          <li><span class="yr">Séc. II</span><span class="txt">Catacumba de Priscila (Roma) — <strong>Mais antiga imagem conhecida</strong> de Maria com o Menino Jesus.</span></li>
+        </ul>
+        <blockquote class="pull-quote">
+          "Como o gênero humano foi encadeado à morte pela virgem Eva, assim foi liberto pela Virgem Maria."
+          <cite>— Sto. Irineu de Lião, Adversus Haereses III, 22</cite>
+        </blockquote>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Reinos Dominantes</p>
+            <p class="hci-text"><strong>Pax Romana</strong> (até ~180 d.C.) garante rotas seguras para a missão. Imperadores perseguem os cristãos: Nero (64), Domiciano (95), Décio (249), Valeriano (257), Diocleciano (303-311). A Igreja cresce nas catacumbas, em casas privadas e nas margens do Império.</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text"><strong>Platonismo e Estoicismo</strong> dominam a filosofia; o Gnosticismo oferece "conhecimento secreto" como caminho de salvação. O Judaísmo pós-destruição do Templo (70 d.C.) se reorganiza em torno da Torá. Os Padres dialogam com a filosofia grega para explicar a fé.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Heresias que Moldam a Mariologia</p>
+            <p class="hci-text"><strong>Docetismo</strong> (Cristo "parecia" ter corpo — matéria é má); <strong>Gnosticismo</strong> (criação material é obra de um demiurgo maligno); <strong>Ebionismo</strong> (Jesus é puramente humano, filho de José); <strong>Marcionismo</strong> (Marcião rejeita o AT e nega o nascimento real de Jesus). → Os Padres insistem na maternidade <em>real</em> de Maria como prova da <strong>Encarnação real</strong> de Cristo. "Maria concebeu" é a resposta direta ao Docetismo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="era-node"><div class="node-circle">☩</div><span class="node-year">I–III séc.</span></div>
+    <div class="era-right"></div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 4. NICÉIA AO ÉFESO ── -->
+  <div class="era">
+    <div class="era-left"></div>
+    <div class="era-node"><div class="node-circle">🏛️</div><span class="node-year">325–430</span></div>
+    <div class="era-right">
+      <div class="card">
+        <div class="card-image img-nicea"><span class="img-caption">Basílica de Santa Maria Maior (Roma) — fundada após Éfeso, séc. V</span></div>
+        <span class="period-badge">🏛️ 325 — 430 d.C.</span>
+        <h3>De Nicéia ao Éfeso — Florescimento Patrístico</h3>
+        <p class="ctx">☮️ Édito de Milão (313) · Liberdade da Igreja · 1.ª arte sacra pública · Grandes Basílicas</p>
+        <ul class="events">
+          <li><span class="yr">†373</span><span class="txt"><strong>Sto. Efrém da Síria</strong> — Cantor da virgindade e santidade de Maria: "Tu, Cristo, e Tua Mãe sois inteiramente belos."</span></li>
+          <li><span class="yr">†372</span><span class="txt"><strong>S. Zeno de Verona</strong> — "Virgem antes, durante e após o parto" — afirmação explícita da virgindade <em>in partu</em>.</span></li>
+          <li><span class="yr">†397</span><span class="txt"><strong>Sto. Ambrósio de Milão</strong> — <em>Pai da mariologia ocidental</em>; Maria como figura e modelo da Igreja; virgindade como ideal eclesial.</span></li>
+          <li><span class="yr">†403</span><span class="txt"><strong>Epifânio de Salamina</strong> — Usa <em>"sempre virgem"</em>; primeiro a chamar Maria de "nova mãe dos viventes".</span></li>
+          <li><span class="yr">†407</span><span class="txt"><strong>João Crisóstomo</strong> — Maternidade divina e cooperação de Maria na salvação do mundo.</span></li>
+          <li><span class="yr">†430</span><span class="txt"><strong>Sto. Agostinho</strong> — Maria sem pecado pessoal: "Quando se trata de pecado, por deferência ao Senhor não queremos fazer qualquer referência a Maria."</span></li>
+        </ul>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Reinos Dominantes</p>
+            <p class="hci-text"><strong>Constantino</strong> assina o Édito de Milão (313): a Igreja sai das catacumbas. <strong>Teodósio I</strong> (380) torna o Cristianismo religião oficial do Império. As primeiras basílicas e arte sacra pública florescem. Mas o Ocidente vacila: os <strong>Visigodos</strong> saqueiam Roma em 410 — Agostinho escreve "A Cidade de Deus" como resposta teológica ao "fim do mundo."</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text"><strong>Neoplatonismo</strong> (Plotino, Porfírio) seduz intelectuais; as <strong>Escolas de Alexandria</strong> (leitura alegórica) e <strong>Antioquia</strong> (leitura literal-histórica) disputam o método exegético. Grande florescimento da teologia patrística em latim e grego.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Heresias que Moldam a Mariologia</p>
+            <p class="hci-text"><strong>Arianismo</strong> (Ário: o Filho é criatura, não Deus eterno — condenado em Nicéia 325); <strong>Apolinarismo</strong> (Cristo não tinha mente humana — Constantinopla 381); <strong>Pelagianismo</strong> (Pelágio: o homem se salva por si sem a graça). → Se Cristo é plenamente Deus (resposta ao Arianismo), <strong>Maria é verdadeiramente Mãe de Deus</strong> — o título Theotókos já circula. Agostinho, ao combater Pelágio com a doutrina da graça, enfatiza a graça única de Maria: ela que não precisou de conversão do pecado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 5. CONCÍLIO DE ÉFESO ── -->
+  <div class="era">
+    <div class="era-left">
+      <div class="card dogma">
+        <div class="dogma-banner">⭐ CONCÍLIO DE ÉFESO — 431 d.C. ⭐</div>
+        <div class="card-image img-efeso"><span class="img-caption">Ruínas de Éfeso (Turquia) — local do Concílio Ecumênico de 431</span></div>
+        <span class="period-badge">⭐ 431 d.C.</span>
+        <h3>THEOTÓKOS — Maria, Mãe de Deus</h3>
+        <p class="ctx">🕌 Éfeso, Asia Menor · Império Romano do Oriente · Sede da Igreja de João</p>
+        <ul class="events">
+          <li><span class="bul">⚔️</span><span class="txt"><strong>Controvérsia:</strong> Nestório propõe <em>Christotókos</em> ("Mãe de Cristo") — separando as naturezas de Cristo.</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Cirilo de Alexandria</strong> defende <em>Theotókos</em>: o Verbo eterno uniu-se à humanidade desde o seio de Maria — unidade hipostática.</span></li>
+          <li><span class="bul">🔔</span><span class="txt"><strong>22 de junho de 431</strong> — DOGMA: Maria é verdadeiramente <em>Theotókos</em> — Mãe de Deus.</span></li>
+          <li><span class="bul">🎉</span><span class="txt">Festa popular em Éfeso: o povo saudou os bispos com tochas acesas gritando <em>"Theotókos!"</em></span></li>
+          <li><span class="bul">✦</span><span class="txt">Papa Sixto III ergue a <strong>Basílica de Sta. Maria Maior</strong> — primeiro templo dedicado a Maria no Ocidente.</span></li>
+        </ul>
+        <blockquote class="pull-quote">
+          "Se alguém não reconhece a Santa Virgem como Theotókos, está separado da divindade."
+          <cite>— Gregório de Nazianzo, Ep. 101</cite>
+        </blockquote>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Reinos Dominantes</p>
+            <p class="hci-text">O <strong>Império Romano do Oriente</strong> (Teodósio II) concentra poder em Constantinopla. Rivalidade política intensa entre as grandes sedes eclesiásticas — <strong>Alexandria, Antioquia e Constantinopla</strong> — onde prestígio teológico e poder político se misturavam. O patriarca que define a cristologia define também sua esfera de influência.</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text">A linguagem filosófica grega (<em>ousia, hypostasis, physis, prosopon</em>) invade a teologia. Cada palavra tem implicações dogmáticas precisas — um erro de vocabulário é um erro de fé. Grande refinamento especulativo nas escolas de Alexandria e Antioquia, cada uma com método e ênfase distintos.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Heresia que Gera o Dogma</p>
+            <p class="hci-text"><strong>Nestorianismo</strong> (Nestório, Patriarca de Constantinopla): Cristo tem dois sujeitos separados — pessoa divina + pessoa humana. Logo, Maria seria apenas mãe da natureza humana (<em>Christotókos</em>), não de Deus. → Cirilo de Alexandria responde: há <strong>uma única pessoa</strong> em Cristo desde o seio de Maria (unidade hipostática). <strong>Definir Theotókos = definir que Cristo é uma só pessoa.</strong> Maria é o "teste de cristologia" — o que se crê sobre ela revela o que se crê sobre Cristo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="era-node"><div class="node-circle highlight">⭐</div><span class="node-year">431</span></div>
+    <div class="era-right"></div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 6. ALTA PATRÍSTICA ── -->
+  <div class="era">
+    <div class="era-left"></div>
+    <div class="era-node"><div class="node-circle">🕊️</div><span class="node-year">V–VIII séc.</span></div>
+    <div class="era-right">
+      <div class="card">
+        <span class="period-badge">🕊️ Séc. V — VIII d.C.</span>
+        <h3>Alta Patrística — Síntese Doutrinal</h3>
+        <p class="ctx">🕌 Bizâncio · Queda de Roma (476) · Expansão do Islã · Grandes Mosaicos e Ícones</p>
+        <ul class="events">
+          <li><span class="yr">451</span><span class="txt"><strong>Concílio de Calcedônia</strong> — Confirma Éfeso: "nascido de Maria Virgem, Mãe de Deus segundo a humanidade."</span></li>
+          <li><span class="yr">Séc. VI</span><span class="txt"><strong>Teóteknos de Lívias</strong> — 1.ª afirmação patrística explícita da Imaculada Conceição; fixa a Dormição em 15 de agosto.</span></li>
+          <li><span class="yr">†733</span><span class="txt"><strong>Germano de Constantinopla</strong> — Ensina a Assunção corpórea e o título de "Medianeira".</span></li>
+          <li><span class="yr">†740</span><span class="txt"><strong>André de Creta</strong> — Homilias sobre a santidade única de Maria desde a concepção.</span></li>
+          <li><span class="yr">†749</span><span class="txt"><strong>João Damasceno</strong> — Grande síntese da mariologia oriental; defende a Assunção e a Imaculada.</span></li>
+        </ul>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Reinos Dominantes</p>
+            <p class="hci-text">Queda do <strong>Império Romano do Ocidente</strong> (476) — reinos bárbaros (Visigodos, Ostrogodos, Francos) se instalam. O <strong>Império Bizantino</strong> floresce no Oriente com arte, teologia e direito. A partir de 622, o <strong>Islã</strong> expande-se com velocidade: conquista norte da África, Pérsia, Síria e Espanha (711) — a cristandade se retrai geograficamente.</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text">Florescimento do <strong>monaquismo oriental</strong> (Basílio, Bento) como centro de cultura. Arte <strong>iconográfica</strong> em mosaicos e afrescos. O Islã emergente nega a Trindade e a divindade de Cristo — mas curiosamente venera <strong>Maria</strong> no Alcorão (Sura 3 e 19), tornando-a ponto de diálogo inter-religioso já neste período.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Heresias que Moldam a Mariologia</p>
+            <p class="hci-text"><strong>Monofisismo</strong> (Cristo tem só natureza divina — Calcedônia 451 condena); <strong>Monotelismo</strong> (Cristo tem só vontade divina — Constantinopla III 681); <strong>Iconoclasmo</strong> (séc. VIII: imperador Leão III proíbe imagens sagradas, incluindo ícones de Maria). → João Damasceno defende os ícones: como Cristo se fez <em>visível</em> na carne de Maria, podemos fazer imagens Dele e Dela. <strong>Atacar os ícones marianos é atacar a Encarnação</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 7. IDADE MÉDIA ── -->
+  <div class="era">
+    <div class="era-left">
+      <div class="card">
+        <div class="card-image img-media"><span class="img-caption">Catedral de Notre-Dame (Paris) — Séc. XII · "Nossa Senhora"</span></div>
+        <span class="period-badge">🌹 Séc. V — XV</span>
+        <h3>Idade Média — Catedral, Rosário e Escolástica</h3>
+        <p class="ctx">⛪ Grandes catedrais góticas · Cruzadas · Universidades · Ordens Mendicantes</p>
+        <ul class="events">
+          <li><span class="yr">†1153</span><span class="txt"><strong>São Bernardo de Claraval</strong> — Maria como Medianeira e Mãe de misericórdia.</span></li>
+          <li><span class="yr">~1208</span><span class="txt"><strong>São Domingos de Gusmão</strong> — Rosário como síntese dos mistérios de Cristo com Maria.</span></li>
+          <li><span class="yr">†1274</span><span class="txt"><strong>São Boaventura</strong> — Cooperação de Maria na salvação.</span></li>
+          <li><span class="yr">Séc. XIV</span><span class="txt"><strong>João Duns Scotus</strong> (franciscano) — <strong>"Potuit, decuit, ergo fecit"</strong> — base teológica definitiva da Imaculada Conceição.</span></li>
+          <li><span class="yr">1438</span><span class="txt"><strong>Concílio de Basileia</strong> — Doutrina da Imaculada declarada coerente com a razão e a fé.</span></li>
+          <li><span class="yr">1476</span><span class="txt"><strong>Papa Sixto IV</strong> — Aprova a festa da Imaculada Conceição para a Igreja Universal.</span></li>
+        </ul>
+        <blockquote class="pull-quote">
+          "Pôde fazê-la imaculada? Pôde. Era conveniente? Era. Logo, fez assim."
+          <cite>— João Duns Scotus</cite>
+        </blockquote>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Reinos Dominantes</p>
+            <p class="hci-text"><strong>Feudalismo</strong> e o <strong>Sacro Império Romano-Germânico</strong>; <strong>Cruzadas</strong> (1095-1291) levam europeus a Éfeso, Nazaré, Jerusalém — avivando devoções marianas nos locais do NT. <strong>Peste Negra</strong> (1347-51) mata 1/3 da Europa — explosão de devoções a Maria como proteção. <strong>Cisma do Ocidente</strong> (1378-1417, dois ou três papas) abala a autoridade. <strong>Constantinopla cai</strong> (1453) para os Turcos Otomanos.</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text"><strong>Escolástica</strong> (Universidades de Paris, Bolonha, Oxford) sistematiza a teologia com lógica aristotélica — daí o debate rigoroso sobre a Imaculada entre <strong>franciscanos</strong> (pró) e <strong>dominicanos</strong> (cautelosos). As <strong>catedrais góticas</strong> são "Bíblias em pedra" quase sempre dedicadas a "Nossa Senhora" — arquitetura como teologia mariana.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Heresias que Moldam a Mariologia</p>
+            <p class="hci-text"><strong>Catarismo/Albigenismo</strong> (séc. XII-XIII, França): matéria é má, Cristo não nasceu de verdade nem teve corpo real, a reprodução é pecaminosa. → São Domingos responde com o <strong>Rosário</strong>: meditação dos mistérios <em>corporais</em> de Cristo e Maria (Anunciação, Nascimento, Paixão). A devoção mariana medieval é em parte um "não" vigoroso ao asco cátaro pelo corpo. <strong>Hussismo e Wiclifismo</strong> começam a questionar a mediação dos santos — prenúncio da Reforma.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="era-node"><div class="node-circle">🌹</div><span class="node-year">V–XV séc.</span></div>
+    <div class="era-right"></div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 8. IDADE MODERNA ── -->
+  <div class="era">
+    <div class="era-left"></div>
+    <div class="era-node"><div class="node-circle">📖</div><span class="node-year">XVI–XVIII</span></div>
+    <div class="era-right">
+      <div class="card">
+        <div class="card-image img-moderna"><span class="img-caption">Basílica de São Pedro (Roma) — centro da Contra-Reforma Católica</span></div>
+        <span class="period-badge">📖 Séc. XVI — XVIII</span>
+        <h3>Reforma, Contra-Reforma e Iluminismo</h3>
+        <p class="ctx">⚔️ Lutero (1517) · Concílio de Trento (1545-63) · Iluminismo · Revoluções Liberais</p>
+        <ul class="events">
+          <li><span class="yr">1517</span><span class="txt"><strong>Lutero e a Reforma</strong> — Reduz o culto mariano mas mantém os dogmas tradicionais. Ruptura devocional na cristandade ocidental.</span></li>
+          <li><span class="yr">1545</span><span class="txt"><strong>Concílio de Trento</strong> — Decreto sobre o pecado original exclui explicitamente a Imaculada da definição geral.</span></li>
+          <li><span class="yr">1584</span><span class="txt"><strong>Francisco Suárez</strong> (Jesuíta) — Cria o <em>primeiro tratado mariológico sistemático</em> da história.</span></li>
+          <li><span class="yr">1602</span><span class="txt"><strong>Plácido Nígido</strong> — Cunha pela primeira vez a palavra <strong><em>"Mariologia"</em></strong> como disciplina teológica autônoma.</span></li>
+          <li><span class="yr">~1716</span><span class="txt"><strong>São Luís M. de Montfort</strong> — <em>Tratado da Verdadeira Devoção</em>: consagração total a Jesus por Maria.</span></li>
+        </ul>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Reinos Dominantes</p>
+            <p class="hci-text"><strong>Reforma Protestante</strong> (Lutero 1517) fragmenta a cristandade ocidental; <strong>Guerras de Religião</strong> devastam a Europa (Guerra dos Trinta Anos, 1618-48). <strong>Revolução Científica</strong> (Copérnico, Galileu, Newton) muda o paradigma do universo. <strong>Iluminismo</strong> (Voltaire, Rousseau, Locke) entroniza a Razão. <strong>Revolução Francesa</strong> (1789) persegue a Igreja: sacerdotes guilhotinados, conventos destruídos, calendário cristão abolido.</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text"><strong>Humanismo renascentista</strong> coloca o homem no centro. A <strong>Imprensa de Gutenberg</strong> torna a Reforma possível como "revolução mediática" — a Bíblia se difunde sem mediação da Igreja. <strong>Descartes</strong> e o cogito: a razão autônoma como fundamento. O <strong>Deísmo</strong> iluminista crê em Deus criador, mas nega intervenções, milagres e a intercessão dos santos.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Heresias e Ameaças à Mariologia</p>
+            <p class="hci-text"><strong>Protestantismo</strong> (nega culto mariano, Imaculada, Assunção, intercessão dos santos — reduz Maria a "simples instrumento"); <strong>Jansenismo</strong> (rigorismo que afasta fiéis dos sacramentos e devocional; condenado por Clemente XI em 1713); <strong>Deísmo iluminista</strong> (nega milagres e aparições). → A Church responde: Suárez escreve o <strong>1º tratado mariológico sistemático</strong> (1584), a palavra "Mariologia" nasce (1602). A devoção mariana intensificada é a Contra-Reforma em ação pastoral — o Rosário, o Escapulário, as novenas florescem exatamente onde o protestantismo avança.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 9. SÉCULOXIX ── -->
+  <div class="era">
+    <div class="era-left">
+      <div class="card dogma">
+        <div class="dogma-banner">✦ DOGMA III · IMACULADA CONCEIÇÃO · 8 DEZ 1854 ✦</div>
+        <div class="card-image img-xix"><span class="img-caption">Gruta de Lourdes (França) — local das aparições de 1858</span></div>
+        <span class="period-badge">🌟 Séc. XIX</span>
+        <h3>Século das Aparições e da Definição Dogmática</h3>
+        <p class="ctx">🏭 Revolução Industrial · Iluminismo · Positivismo · Anticlericalismo</p>
+        <ul class="events">
+          <li><span class="yr">1830</span><span class="txt"><strong>Paris — Rue du Bac</strong> · Aparição a Sta. Catarina Labouré: Maria revela a Medalha Milagrosa: "Cheia de Graça."</span></li>
+          <li><span class="yr">1846</span><span class="txt"><strong>La Salette</strong> (França) — Mensagem de conversão e penitência.</span></li>
+          <li><span class="yr">8 dez 1854</span><span class="txt">🎊 <strong>Papa Pio IX</strong> · Bula <em>Ineffabilis Deus</em> — <strong>DOGMA DA IMACULADA CONCEIÇÃO:</strong> "Maria foi, no primeiro instante de sua concepção, preservada imune de toda mancha do pecado original."</span></li>
+          <li><span class="yr">1858</span><span class="txt"><strong>Lourdes</strong> — Maria aparece a Bernadette e se apresenta: <em>"Eu sou a Imaculada Conceição."</em></span></li>
+          <li><span class="yr">1917</span><span class="txt"><strong>Fátima</strong> (Portugal) — Aparições; mensagem de oração, penitência e o Rosário.</span></li>
+        </ul>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Reinos Dominantes</p>
+            <p class="hci-text">Ondas da <strong>Revolução Francesa</strong> (1789) redesenham a Europa: Napoleão invade Roma, prende Pio VI e Pio VII. <strong>Revoluções de 1830 e 1848</strong> derrubam tronos. <strong>Unificação da Itália</strong> (1861): o Papa perde os Estados Pontifícios — Pio IX se torna "prisioneiro do Vaticano." <strong>Darwin</strong> publica "A Origem das Espécies" (1859); <strong>Marx e Engels</strong>, o Manifesto Comunista (1848): "A religião é o ópio do povo."</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text"><strong>Positivismo</strong> (Comte: só a ciência é válida; o sobrenatural é primitivo); <strong>Materialismo histórico</strong> (Marx: matéria e economia explicam tudo); <strong>Anticlericalismo militante</strong> e maçonaria anticlerical pressionam a Igreja. O <strong>Romantismo</strong> surge como reação — reabilita a Idade Média e a devoção popular.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Ameaças que Geram o Dogma</p>
+            <p class="hci-text"><strong>Racionalismo</strong> (nega milagres e o sobrenatural); <strong>Modernismo teológico</strong> (tenta adaptar o dogma à ciência e à história — condenado por Pio X em 1907); <strong>Ateísmo materialista</strong> (Feuerbach: "Deus é projeção humana"). → As <strong>aparições marianas ocorrem no coração da França iluminista</strong> (Paris, La Salette, Lourdes) — resposta sobrenatural direta ao racionalismo. A <strong>Imaculada (1854)</strong> é o contragolpe: existe uma criatura plenamente realizada por graça sobrenatural, fora das leis do pecado — o naturalismo não explica Maria.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="era-node"><div class="node-circle highlight">🌟</div><span class="node-year">1854</span></div>
+    <div class="era-right"></div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 10. SÉCULO XX ── -->
+  <div class="era">
+    <div class="era-left"></div>
+    <div class="era-node"><div class="node-circle highlight">👑</div><span class="node-year">1950–1965</span></div>
+    <div class="era-right">
+      <div class="card dogma">
+        <div class="dogma-banner">✦ DOGMA IV · ASSUNÇÃO DE MARIA · 1 NOV 1950 ✦</div>
+        <div class="card-image img-xx"><span class="img-caption">Praça de São Pedro (Roma) — Proclamação do Dogma da Assunção, 1950</span></div>
+        <span class="period-badge">👑 Séc. XX</span>
+        <h3>Dogma da Assunção e Concílio Vaticano II</h3>
+        <p class="ctx">🌍 Guerras Mundiais · Ateísmo Soviético · Secularismo crescente</p>
+        <ul class="events">
+          <li><span class="yr">1 nov 1950</span><span class="txt">🎊 <strong>Papa Pio XII</strong> · Const. Ap. <em>Munificentissimus Deus</em> — <strong>DOGMA DA ASSUNÇÃO:</strong> "A Imaculada Mãe de Deus, a sempre Virgem Maria, terminado o curso de sua vida terrena, foi assunta em corpo e alma à glória celestial."</span></li>
+          <li><span class="yr">1962-65</span><span class="txt"><strong>Concílio Vaticano II</strong> · <em>Lumen Gentium</em> cap. VIII — Maria no mistério de Cristo e da Igreja; distinção entre <em>latria</em> (a Deus) e <em>hiperdúlia</em> (a Maria).</span></li>
+          <li><span class="yr">21 nov 1964</span><span class="txt"><strong>Paulo VI</strong> — Proclama solenemente: <em>"Maria, Mãe da Igreja."</em></span></li>
+          <li><span class="yr">1974</span><span class="txt"><em>Marialis Cultus</em> (Paulo VI) — Quatro critérios do culto mariano: bíblico, litúrgico, ecumênico, antropológico.</span></li>
+          <li><span class="yr">1987</span><span class="txt"><em>Redemptoris Mater</em> (João Paulo II) — Maria na vida da Igreja em caminho.</span></li>
+          <li><span class="yr">2002</span><span class="txt"><strong>João Paulo II</strong> — Acrescenta os <em>Mistérios Luminosos</em> ao Rosário: Batismo, Caná, Reino, Transfiguração, Eucaristia.</span></li>
+        </ul>
+        <blockquote class="pull-quote">
+          "Maria é, ao mesmo tempo, criatura e Senhora. Ela aponta unicamente para Cristo e não compete com Ele."
+          <cite>— Bento XVI, Homilia, 2005</cite>
+        </blockquote>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Reinos Dominantes</p>
+            <p class="hci-text"><strong>1ª Guerra Mundial</strong> (1914-18) colapsa impérios; <strong>Revolução Bolchevique</strong> (outubro 1917 — <em>mesmo mês do milagre do sol em Fátima</em>): o ateísmo científico torna-se política de Estado. <strong>Nazismo</strong> (1933-45) e o Holocausto: o corpo humano tratado como lixo descartável. <strong>Bomba atômica</strong> (1945). <strong>Guerra Fria</strong>: capitalismo vs. comunismo ateísta. João Paulo II conecta explicitamente Fátima e a queda do comunismo soviético (1989).</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text"><strong>Existencialismo</strong> (Sartre: "a existência precede a essência; Deus não existe"); <strong>Psicanálise</strong> (Freud: religião como ilusão); <strong>Marxismo</strong> como religião laica. <strong>Vaticano II</strong> (1962-65) busca dialogar com o mundo moderno sem se render a ele. <strong>Teologia da Libertação</strong> (anos 60-80) relê o Magnificat como canto revolucionário dos pobres.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Ameaças que Moldam a Mariologia</p>
+            <p class="hci-text"><strong>Ateísmo militante</strong> (soviético e nazista: nega toda dimensão transcendente); <strong>Modernismo teológico</strong> (condenado na Pascendi, 1907 — tenta dissolver o dogma na história); <strong>Desmitologização</strong> (Bultmann: retira o sobrenatural dos evangelhos). → O <strong>Dogma da Assunção (1950)</strong> é a resposta de Pio XII ao nazismo e ao stalinismo que humilharam e destruíram o corpo humano: Maria assunta em corpo e alma proclama que <strong>a carne humana tem destino eterno e glorioso</strong>. O Vaticano II reposiciona Maria dentro da eclesiologia para responder ao protestantismo sem maximismo mariano.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sep"><span>✦</span></div>
+
+  <!-- ── 11. HOJE ── -->
+  <div class="era">
+    <div class="era-left">
+      <div class="card">
+        <span class="period-badge">🌐 Séc. XXI</span>
+        <h3>Mariologia Contemporânea</h3>
+        <p class="ctx">🌏 Globalização · Pluralismo · Diálogo Ecumênico e Inter-religioso</p>
+        <ul class="events">
+          <li><span class="bul">✦</span><span class="txt"><strong>Nouvelle Théologie</strong> — Ratzinger, von Balthasar, de Lubac: retorno às fontes bíblicas e patrísticas; Maria entre a criatura e a <em>Ecclesia</em>.</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Diálogo com o Islã</strong> — Sura 3 (<em>Āl ʿImrān</em>): Maria é a única mulher citada nominalmente no Alcorão — ponto de encontro inter-religioso.</span></li>
+          <li><span class="yr">4 nov 2025</span><span class="txt">🎊 <strong>Papa Leão XIV</strong> aprova a Nota doutrinal <em>"Mater Populi fidelis"</em> (Dicastério para a Doutrina da Fé) — documento definitivo sobre os títulos marianos: declara <strong>inoportuno</strong> o uso de "Corredentora"; afirma que a cooperação de Maria é <em>maternal, subordinada e dispositiva</em>; títulos aprovados: Mãe dos Fiéis, Medianeira (em sentido subordinado), Mãe da Graça (em sentido de intercessão).</span></li>
+          <li><span class="bul">✦</span><span class="txt"><strong>Norma pastoral permanente:</strong> Maria não concorre com Cristo; o culto mariano é via para Cristo, não fim em si mesmo. Evitar o "marianocentrismo."</span></li>
+        </ul>
+        <blockquote class="pull-quote">
+          "A mariologia expressa a pluralidade do mundo e suas culturas. Maria conduz a Cristo — é seu sentido essencial."
+        </blockquote>
+
+        <div class="hist-ctx">
+          <p class="hist-ctx-title">🏛️ Contexto Histórico</p>
+          <div class="hci">
+            <p class="hci-label">🌍 Mundo e Cenário Atual</p>
+            <p class="hci-text"><strong>11 de setembro 2001</strong> reacende o conflito entre civilizações; <strong>COVID-19</strong> (2020) e o isolamento global. <strong>IA e redes sociais</strong> fragmentam a atenção e produzem desinformação religiosa massiva. <strong>Escândalos de abuso</strong> na Igreja abalam profundamente a credibilidade institucional. <strong>China</strong> e o Sul Global recentram a geopolítica — o Catolicismo cresce na África e na Ásia.</p>
+          </div>
+          <div class="hci">
+            <p class="hci-label">🎨 Cultura e Pensamento</p>
+            <p class="hci-text"><strong>Pós-modernismo</strong> (verdade é relativa, narrativa pessoal); <strong>Secularismo acelerado</strong> na Europa e América do Norte; <strong>Nova Era</strong> (espiritualidade sem dogma, sem Igreja); crescimento explosivo das igrejas <strong>neopentecostais/evangélicas</strong> que têm devoção própria e desafiam a mariologia católica. O <strong>diálogo inter-religioso</strong> com o Islã e o Judaísmo torna Maria uma figura de convergência possível.</p>
+          </div>
+          <div class="hci heresia">
+            <p class="hci-label">⚠️ Desafios Contemporâneos à Mariologia</p>
+            <p class="hci-text"><strong>Neo-ateísmo</strong> (Dawkins, Hitchens: religião como ilusão perigosa); <strong>Relativismo moral</strong> (nega verdades absolutas e dogmas); <strong>Sincretismo</strong> (mistura Maria com deusas pagãs, New Age); <strong>Teologia feminista radical</strong> (reinterpreta Maria como símbolo de opressão ou, ao contrário, de libertação — tensão com o magistério); <strong>Marianocentrismo popular</strong> (devoção exagerada que desvia de Cristo). → O desafio atual é manter Maria como <strong>caminho para Cristo</strong> numa cultura que ou a ignora, ou a deifica, ou a privatiza como "espiritualidade pessoal" sem conteúdo dogmático.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="era-node"><div class="node-circle">🌐</div><span class="node-year">Hoje</span></div>
+    <div class="era-right"></div>
+  </div>
+
+</div><!-- /.timeline-wrap -->
+
+
+<!-- ══════════════ OS 4 DOGMAS ══════════════ -->
+<section class="dogmas-section">
+  <h2 class="dogmas-title">✠ Os Quatro Dogmas Marianos ✠</h2>
+  <p class="dogmas-subtitle">Verdades reveladas, definidas solenemente pelo Magistério da Igreja</p>
+  <div class="dogmas-grid">
+    <div class="dogma-tile">
+      <span class="dogma-num">I</span>
+      <span class="dogma-icon">👑</span>
+      <p class="dogma-name">Maternidade Divina</p>
+      <p class="dogma-year">Éfeso, 431</p>
+      <p>Maria é verdadeiramente <em>Theotókos</em> — Mãe de Deus. Fundamento e raiz de toda a mariologia.</p>
+      <p class="dogma-source">Concílio de Éfeso · Papa Celestino I</p>
+    </div>
+    <div class="dogma-tile">
+      <span class="dogma-num">II</span>
+      <span class="dogma-icon">🌸</span>
+      <p class="dogma-name">Virgindade Perpétua</p>
+      <p class="dogma-year">Séc. I em diante</p>
+      <p>Maria foi virgem <em>ante partum, in partu</em> e <em>post partum</em>. Definido progressivamente desde a Patrística.</p>
+      <p class="dogma-source">Concílio de Latrão (649) · Toda a Tradição</p>
+    </div>
+    <div class="dogma-tile">
+      <span class="dogma-num">III</span>
+      <span class="dogma-icon">✨</span>
+      <p class="dogma-name">Imaculada Conceição</p>
+      <p class="dogma-year">Pio IX, 8 dez 1854</p>
+      <p>Preservada de toda mancha do pecado original desde o primeiro instante de sua concepção, por singular graça de Deus.</p>
+      <p class="dogma-source">Bula <em>Ineffabilis Deus</em></p>
+    </div>
+    <div class="dogma-tile">
+      <span class="dogma-num">IV</span>
+      <span class="dogma-icon">⭐</span>
+      <p class="dogma-name">Assunção de Maria</p>
+      <p class="dogma-year">Pio XII, 1 nov 1950</p>
+      <p>Terminado o curso de sua vida terrena, foi assunta à glória celestial em corpo e alma.</p>
+      <p class="dogma-source">Const. <em>Munificentissimus Deus</em></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ DOCUMENTOS DA IGREJA ══════════════ -->
+<section class="docs-section">
+  <h2 class="docs-title">✠ Documentos Fundamentais da Igreja sobre Maria ✠</h2>
+  <p class="docs-subtitle">Por que cada documento foi emitido naquele momento?</p>
+
+  <div class="docs-grid">
+
+    <!-- 1 -->
+    <div class="doc-card destaque">
+      <span class="doc-year-badge">1854</span>
+      <p class="doc-pope">Papa Pio IX</p>
+      <p class="doc-name">Bula Ineffabilis Deus</p>
+      <div class="doc-why">📌 Por que naquele momento?</div>
+      <p class="doc-text">O século XIX era marcado pelo <strong>racionalismo, liberalismo e anticlericalismo</strong>. O Iluminismo havia colocado a razão acima da fé. A definição da Imaculada foi uma resposta vigorosa: afirmação de que há realidades sobrenaturais que transcendem a razão. Após 600+ anos de debate teológico e consulta a mais de 600 bispos, o momento estava maduro — e as aparições de Paris (1830) e La Salette (1846) haviam reacendido a fé popular.</p>
+      <p class="doc-focus">🎯 <em>Foco:</em> Afirmar a gratuidade absoluta da salvação e a plenitude da graça na criatura mais próxima de Deus.</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="doc-card destaque">
+      <span class="doc-year-badge">1950</span>
+      <p class="doc-pope">Papa Pio XII</p>
+      <p class="doc-name">Const. Ap. Munificentissimus Deus</p>
+      <div class="doc-why">📌 Por que naquele momento?</div>
+      <p class="doc-text">Pós-Segunda Guerra Mundial: o ser humano havia sido degradado ao extremo — campos de extermínio, bombas atômicas, corpos descartados. Era urgente proclamar a <strong>dignidade eterna do corpo humano</strong>. A Assunção de Maria em corpo e alma era o sinal de que a carne humana tem destino glorioso. Mais de 800 bispos peticionaram pela definição.</p>
+      <p class="doc-focus">🎯 <em>Foco:</em> A ressurreição da carne antecipada em Maria; esperança escatológica da Igreja inteira.</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="doc-card">
+      <span class="doc-year-badge">1964</span>
+      <p class="doc-pope">Concílio Vaticano II — Paulo VI</p>
+      <p class="doc-name">Lumen Gentium, Capítulo VIII</p>
+      <div class="doc-why">📌 Por que naquele momento?</div>
+      <p class="doc-text">Havia duas tendências extremas no séc. XX: um <strong>maximismo mariano</strong> (tendência a elevar Maria quase ao nível divino) e um <strong>minimalismo</strong> (por influência ecumênica, reduzir sua importância). O Vaticano II integrou Maria <em>dentro</em> da Constituição sobre a Igreja — não num documento separado — mostrando que ela não está acima da Igreja, mas é seu <strong>tipo e modelo mais perfeito</strong>.</p>
+      <p class="doc-focus">🎯 <em>Foco:</em> Mariologia eclesiológica; Maria como tipo da Igreja; equilíbrio entre Cristologia e devoção mariana.</p>
+    </div>
+
+    <!-- 4 -->
+    <div class="doc-card">
+      <span class="doc-year-badge">1974</span>
+      <p class="doc-pope">Papa Paulo VI</p>
+      <p class="doc-name">Exortação Marialis Cultus</p>
+      <div class="doc-why">📌 Por que naquele momento?</div>
+      <p class="doc-text">Após o Vaticano II, houve confusão pastoral: alguns fiéis abandonaram práticas marianas como "medievais"; outros resistiram às mudanças litúrgicas. Paulo VI deu <strong>quatro critérios normativos</strong> para purificar e renovar o culto: que seja bíblico, litúrgico, ecumênico e atento à anthropologia humana (especialmente ao papel da mulher).</p>
+      <p class="doc-focus">🎯 <em>Foco:</em> Critérios pastorais para o culto mariano no mundo pós-conciliar.</p>
+    </div>
+
+    <!-- 5 -->
+    <div class="doc-card">
+      <span class="doc-year-badge">1987</span>
+      <p class="doc-pope">Papa João Paulo II</p>
+      <p class="doc-name">Enc. Redemptoris Mater</p>
+      <div class="doc-why">📌 Por que naquele momento?</div>
+      <p class="doc-text">Ano Mariano (1987-1988) e diálogo ecumênico intenso com as Igrejas Orientais. João Paulo II — profundamente formado por Montfort — quis aprofundar Lumen Gentium e mostrar Maria como <strong>companheira de peregrinação</strong> da Igreja, não apenas objeto de veneração. Buscou também pontos de convergência com a Ortodoxia, que preservou forte devoção mariana.</p>
+      <p class="doc-focus">🎯 <em>Foco:</em> Maria na vida da Igreja em caminho; dimensão ecuménica; fé de Maria como modelo para o crente.</p>
+    </div>
+
+    <!-- 6 -->
+    <div class="doc-card">
+      <span class="doc-year-badge">2002</span>
+      <p class="doc-pope">Papa João Paulo II</p>
+      <p class="doc-name">Carta Ap. Rosarium Virginis Mariae</p>
+      <div class="doc-why">📌 Por que naquele momento?</div>
+      <p class="doc-text">25.º ano de pontificado; início do séc. XXI marcado pelo terrorismo, secularismo e fragmentação espiritual. João Paulo II viu no Rosário uma <strong>âncora contemplativa</strong> — oração que une a mente e o coração em torno dos mistérios de Cristo. Acrescentou os <em>Mistérios Luminosos</em> (ministério público de Jesus), completando o ciclo da vida de Cristo com Maria.</p>
+      <p class="doc-focus">🎯 <em>Foco:</em> Revitalizar o Rosário como oração cristocêntrica e contemplativa para o séc. XXI.</p>
+    </div>
+
+    <!-- 7 — MATER POPULI FIDELIS / LEÃO XIV -->
+    <div class="doc-card destaque" style="grid-column: span 1;">
+      <span class="doc-year-badge" style="background:#1a6b3a; color:#fff;">4 nov 2025</span>
+      <p class="doc-pope">Papa Leão XIV · Dicastério para a Doutrina da Fé</p>
+      <p class="doc-name">Nota Doutrinal <em>"Mater Populi fidelis"</em></p>
+      <div class="doc-why">📌 Por que naquele momento?</div>
+      <p class="doc-text">Ao longo de décadas, numerosas consultas chegaram ao Dicastério para a Doutrina da Fé sobre títulos marianos usados em contextos de aparições e devoção popular — especialmente <em>Corredentora</em> e <em>Medianeira de todas as graças</em>. A proliferação nas redes sociais gerou confusão doutrinária sobre o que a Igreja efetivamente ensina. A Sessão Ordinária do DDF (26 mar. 2025), aprovada pelo Papa Leão XIV em <strong>7 de outubro de 2025</strong> (Memória da Nossa Senhora do Rosário), resultou neste documento normativo.</p>
+      <p class="doc-text" style="margin-top:8px;"><strong>Posição doutrinal central:</strong> <em>"É sempre inoportuno o uso do título de Corredentora para definir a cooperação de Maria"</em> — pois obscurece a mediação salvífica única de Cristo. O título <em>Medianeira de todas as graças</em> também é problemático (Ratzinger: "palavra equívoca"). A cooperação de Maria é <strong>maternal, subordinada e dispositiva</strong>. Títulos aprovados: <em>Mãe dos Fiéis</em> (título principal do documento), <em>Mãe da Graça</em> (em sentido de intercessão), <em>Medianeira</em> (somente em sentido claramente subordinado a Cristo).</p>
+      <p class="doc-focus">🎯 <em>Foco:</em> Clarificação magisterial definitiva — não uma aprovação da Corredentora, mas um <strong>limite doutrinário</strong> estabelecido: a Igreja não deve usar esse título. Forte preocupação ecuménica com o diálogo com os protestantes. Publicado em 4 de novembro de 2025 (Memória de São Carlos Borromeu). Signatários: Card. Víctor Manuel Fernández (Prefeito) e Mons. Armando Matteo.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════ GRANDES FIGURAS ══════════════ -->
+<section class="figures-section">
+  <h2 class="figures-title">✦ Grandes Figuras da Mariologia ✦</h2>
+  <div class="figures-grid">
+    <div class="fig-card"><p class="fig-name">Sto. Irineu de Lião</p><p class="fig-date">† ~202 d.C.</p><p class="fig-contrib">Sistematiza o paralelo Eva–Maria; Maria como causa de salvação do gênero humano.</p></div>
+    <div class="fig-card"><p class="fig-name">Sto. Ambrósio de Milão</p><p class="fig-date">† 397 d.C.</p><p class="fig-contrib">Pai da mariologia ocidental; Maria como tipo e figura da Igreja-Mãe.</p></div>
+    <div class="fig-card"><p class="fig-name">Cirilo de Alexandria</p><p class="fig-date">† 444 d.C.</p><p class="fig-contrib">Defensor do Theotókos; guia teológico do Concílio de Éfeso (431).</p></div>
+    <div class="fig-card"><p class="fig-name">João Damasceno</p><p class="fig-date">† 749 d.C.</p><p class="fig-contrib">Síntese da mariologia patrística oriental; defende a Assunção e a Imaculada.</p></div>
+    <div class="fig-card"><p class="fig-name">São Bernardo de Claraval</p><p class="fig-date">† 1153</p><p class="fig-contrib">Doutor melífluo; aprofunda o papel mediador de Maria na espiritualidade ocidental.</p></div>
+    <div class="fig-card"><p class="fig-name">João Duns Scotus</p><p class="fig-date">† 1308</p><p class="fig-contrib"><em>Doctor Subtilis</em>; argumento teológico definitivo para a Imaculada Conceição.</p></div>
+    <div class="fig-card"><p class="fig-name">S. Luís M. de Montfort</p><p class="fig-date">† 1716</p><p class="fig-contrib">Teólogo da consagração mariana: "A Deus por Maria." Influência decisiva em João Paulo II.</p></div>
+    <div class="fig-card"><p class="fig-name">Papa Pio IX</p><p class="fig-date">1846–1878</p><p class="fig-contrib">Define solenemente a Imaculada Conceição (1854) — único dogma mariano novo do séc. XIX.</p></div>
+    <div class="fig-card"><p class="fig-name">Papa Pio XII</p><p class="fig-date">1939–1958</p><p class="fig-contrib">Define a Assunção de Maria (1950) — último dogma mariano solenemente definido.</p></div>
+    <div class="fig-card"><p class="fig-name">Papa Paulo VI</p><p class="fig-date">1963–1978</p><p class="fig-contrib">Proclama "Maria, Mãe da Igreja" (1964); orienta o culto mariano na <em>Marialis Cultus</em> (1974).</p></div>
+    <div class="fig-card"><p class="fig-name">João Paulo II</p><p class="fig-date">1978–2005</p><p class="fig-contrib"><em>Totus Tuus</em>; <em>Redemptoris Mater</em> (1987); Mistérios Luminosos do Rosário (2002).</p></div>
+    <div class="fig-card"><p class="fig-name">Bento XVI (Ratzinger)</p><p class="fig-date">2005–2013</p><p class="fig-contrib">Mariologia bíblica, patrística e litúrgica; Maria entre a criatura e o mistério da Igreja.</p></div>
+  </div>
+</section>
+
+
+<!-- ══════════════ RODAPÉ ══════════════ -->
+<footer class="site-footer">
+  <span class="footer-cross">✠</span>
+  <p>MARIOLOGIA · MARIA SANTÍSSIMA NA FÉ DA IGREJA</p>
+  <p>Apostila de Mariologia &nbsp;·&nbsp; 2026</p>
+  <p style="margin-top:12px; font-size:0.65rem; color:#3a2a1a;">
+    Perspectiva Católica · Bíblica · Patrística &nbsp;·&nbsp; Ad Iesum per Mariam
+  </p>
+</footer>
+
+</body>
+</html>
